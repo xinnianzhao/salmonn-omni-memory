@@ -1,0 +1,14 @@
+extends: replay.yaml
+name: smoke
+data:
+  dataset_dir: data/gigaspeech_long/eval.query.repaired.json
+  timeline_manifest: data/gigaspeech_long/eval.timeline.jsonl
+training:
+  output_dir: smoke
+  max_steps: 1
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 1
+  deepspeed: null
+  dataloader_workers: 0
+evaluation:
+  enabled: false

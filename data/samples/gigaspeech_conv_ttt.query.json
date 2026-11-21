@@ -1,0 +1,49 @@
+[
+  {
+    "id": "POD0000000065_W000_T00_memory_qa0000",
+    "task": "conv_ttt",
+    "text": [
+      {
+        "user": "Why does eating weeds sharpen your awareness of nature, and do we tend to be too cautious about poisonous nature?",
+        "user_path": "audio_root/memory_qa_wav/POD0000000065/POD0000000065_W000_T00_memory_qa0000_user_turn0000.wav",
+        "assistant": "all of the senses snap into focus; a little too paranoid",
+        "assistant_path": "audio_root/memory_qa_wav/POD0000000065/POD0000000065_W000_T00_memory_qa0000_assistant_turn0001.wav"
+      }
+    ],
+    "metadata": {
+      "dataset": "GigaSpeech",
+      "history_id": "POD0000000065_W000_T00",
+      "root_sample_id": "POD0000000065",
+      "source": "podcast",
+      "category": "Arts",
+      "title": "Unseen City: Wonders of the Urban Wilderness",
+      "split": "train",
+      "question_id": "GIGA_MEM2_a90903e55fc114aa",
+      "memory_qa_index": 0,
+      "question_type": "multi-session",
+      "memory_taxonomy": "multi_session_synthesis",
+      "target_answer": "all of the senses snap into focus; a little too paranoid",
+      "evidence_turn_indices": [
+        7,
+        37
+      ],
+      "evidence_memory_ids": [
+        "POD0000000065_W000_T00_SEED3_183adbd0eddd",
+        "POD0000000065_W000_T00_SEED3_97e110668144"
+      ],
+      "evidence_span_seconds": 845.9,
+      "evidence_to_query_gap_seconds": 348.66,
+      "leakage_group_id": "LG_b29397cac5cba6ab",
+      "history_start_seconds": 347.46,
+      "history_end_seconds": 1639.98,
+      "history_duration_seconds": 1292.52,
+      "history_exchange_count": 23,
+      "audio_sample_rate": 16000,
+      "qa_tts_voice_policy": "episode_role_matched",
+      "taxonomy": "multi_session_synthesis",
+      "sample_scope": "causal_answer_only",
+      "context_source": "history_and_query_timeline_sidecar",
+      "source_history_turns": 23
+    }
+  }
+]

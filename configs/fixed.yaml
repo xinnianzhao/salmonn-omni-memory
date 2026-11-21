@@ -1,0 +1,6 @@
+extends: base.yaml
+name: fixed
+memory:
+  commit_policy: fixed_write
+training:
+  output_dir: fixed

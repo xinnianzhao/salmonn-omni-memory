@@ -1,0 +1,105 @@
+# Shared settings of the retained five-epoch runs.
+name: long_conversation
+upstream:
+  # The upstream SALMONN-Omni code is vendored inside this repository.
+  source_dir: salmonn-omni-dev
+  checkpoint: checkpoints/salmonn-omni
+  architecture_config: checkpoints/salmonn-omni/config.json
+  base_model: checkpoints/Meta-Llama-3-8B-Instruct
+  cosyvoice_model: checkpoints/CosyVoice2-0.5B
+  wetext_model: external/wetext
+setup:
+  id: 4
+model:
+  hidden_size: 4096
+  max_position_embeddings: 8192
+  tts_loss_weight: 0.0
+  memory_lora_rank: 128
+  memory_lora_alpha: 128
+  memory_lora_dropout: 0.05
+  memory_lora_targets:
+  - q_proj
+  - v_proj
+  merge_original_lora: true
+data:
+  dataset_dir: data/gigaspeech_long/train.query.repaired.json
+  timeline_manifest: data/gigaspeech_long/train.timeline.jsonl
+  simple_mode_echo_ratio: 1.0
+  audio_chunk_seconds: 30.0
+  audio_feature_frames_per_second: 100.0
+  encoder_cache_truncation: false
+  raw_history_tokens: 1024
+  handoff_history_tokens: 3072
+  raw_audio_safety_seconds: 180.0
+  prefix_insert_position: 1
+memory:
+  memory_tokens: 2048
+  ttt_minibatch_tokens: 256
+  compression_step_tokens: 512
+  commit_policy: handoff_full
+  long_span_tokens: 1024
+  num_heads: 8
+  hidden_ratio: 1
+  eta_base: 0.05
+  long_span_weight: 1.0
+  gate_init: 0.1
+  modality_balanced_loss: true
+  detached_update_backend: explicit
+  operational_slack_tokens: 1024
+  # Serialized legacy budget metadata; setup 4 uses ONE shared 2048-token pool.
+  audio_memory_tokens: 1536
+  text_memory_tokens: 512
+  candidate_residual_base: raw
+  # ABLATION INTERFACE: false removes final RMS matching, not LayerNorm/gating.
+  rms_residual_enabled: true
+  rms_residual_alpha: 0.5
+  use_structural_metadata: false
+  reconstruction_target: token
+  retain_state_tokens_override: false
+training:
+  mode: train
+  # Relative run names are stored below SALMONN_CHECKPOINT_ROOT (see README).
+  output_dir: full
+  outer_learning_rate: 5.0e-06
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  epochs: 5.0
+  max_steps: -1
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 2
+  gradient_clip_norm: 1.0
+  bf16: true
+  dataloader_workers: 2
+  deepspeed: configs/zero2.json
+  logging_steps: 5
+  save_strategy: epoch
+  save_steps: 500
+  # Resumable checkpoints: include optimizer, scheduler and per-rank RNG state.
+  # The Trainer excludes frozen base parameters from DeepSpeed checkpoints.
+  save_only_model: false
+  seed: 20260904
+evaluation:
+  enabled: true
+  strategy: epoch
+  steps: 100
+  run_at_start: false
+  run_at_end: false
+  max_samples: null
+  conditions:
+  - 'true'
+  - 'null'
+  - swap
+  metadata_path: data/gigaspeech_long/eval.query.repaired.json
+  dataset_path: data/gigaspeech_long/eval.query.repaired.json
+  timeline_manifest: data/gigaspeech_long/eval.timeline.jsonl
+runtime:
+  reset_per_conversation: true
+  rebuild_kv_on_memory_refresh: true
+  prefill_chunk_tokens: 256
+wandb:
+  enabled: false
+  mode: disabled

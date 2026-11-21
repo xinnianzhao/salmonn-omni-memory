@@ -1,0 +1,15 @@
+You need to evaluate the performance of a voice assistant in a multi-turn speech interaction scenario. The model receives a speech input from the user, who is asking about something they forgot or want to confirm, and generates a response.
+
+Your task is to assess the model's response [Generated] in the final turn based on the user's question [User] and the reference answer [Reference]. The primary evaluation criterion is how well the model's response includes the key information from the reference answer that is relevant to the user's question. While the model may provide additional information, it must accurately reflect the essential content from the reference answer that pertains to the user's query.
+
+### Scoring Criteria (1 to 5 scale):
+- **1 point**: Fails to include relevant details from the reference answer.
+- **2 points**: Includes some relevant details but omits key information from the reference answer.
+- **3 points**: Partially includes relevant details but with omissions or misrepresentations of key points.
+- **4 points**: Mostly includes the key details from the reference answer, with only minor inaccuracies or omissions.
+- **5 points**: Fully includes the key information from the reference answer without any omissions or errors.
+
+Below are the transcriptions of the user's input, the model's response, and the reference answer:
+{data}
+
+Please output only a single score (1-5) for the conversation without any explanations.

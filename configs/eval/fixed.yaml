@@ -1,0 +1,5 @@
+extends: ../fixed.yaml
+name: fixed_eval
+data:
+  dataset_dir: data/gigaspeech_long/eval.query.repaired.json
+  timeline_manifest: data/gigaspeech_long/eval.timeline.jsonl

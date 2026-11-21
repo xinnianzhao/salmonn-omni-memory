@@ -1,0 +1,9 @@
+# Copy to configs/local.yaml (untracked) and point the entries at your local
+# model/checkpoint locations. configs/local.yaml overrides the tracked configs.
+upstream:
+  source_dir: salmonn-omni-dev
+  checkpoint: checkpoints/salmonn-omni
+  architecture_config: checkpoints/salmonn-omni/config.json
+  base_model: checkpoints/Meta-Llama-3-8B-Instruct
+  cosyvoice_model: checkpoints/CosyVoice2-0.5B
+  wetext_model: external/wetext

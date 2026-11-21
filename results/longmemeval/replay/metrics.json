@@ -1,0 +1,102 @@
+{
+  "schema_version": "longmemeval_eta_ablation_v1",
+  "judge_protocol": "ContextDialog 1--5 rubric with Qwen3-32B",
+  "eta": {
+    "samples": 100,
+    "mean_score_1_to_5": 2.2,
+    "score_distribution": {
+      "1": 31,
+      "2": 48,
+      "3": 6,
+      "5": 15
+    },
+    "score_at_least_4_rate": 0.15,
+    "score_5_rate": 0.15,
+    "by_question_type": {
+      "knowledge-update": {
+        "samples": 16,
+        "mean_score_1_to_5": 2.375,
+        "score_at_least_4_rate": 0.1875
+      },
+      "multi-session": {
+        "samples": 27,
+        "mean_score_1_to_5": 1.8148148148148149,
+        "score_at_least_4_rate": 0.07407407407407407
+      },
+      "single-session-assistant": {
+        "samples": 11,
+        "mean_score_1_to_5": 2.5454545454545454,
+        "score_at_least_4_rate": 0.2727272727272727
+      },
+      "single-session-preference": {
+        "samples": 6,
+        "mean_score_1_to_5": 2.1666666666666665,
+        "score_at_least_4_rate": 0.0
+      },
+      "single-session-user": {
+        "samples": 14,
+        "mean_score_1_to_5": 1.7857142857142858,
+        "score_at_least_4_rate": 0.07142857142857142
+      },
+      "temporal-reasoning": {
+        "samples": 26,
+        "mean_score_1_to_5": 2.576923076923077,
+        "score_at_least_4_rate": 0.23076923076923078
+      }
+    }
+  },
+  "eta0": {
+    "samples": 100,
+    "mean_score_1_to_5": 2.04,
+    "score_distribution": {
+      "1": 38,
+      "2": 46,
+      "3": 3,
+      "5": 13
+    },
+    "score_at_least_4_rate": 0.13,
+    "score_5_rate": 0.13,
+    "by_question_type": {
+      "knowledge-update": {
+        "samples": 16,
+        "mean_score_1_to_5": 2.3125,
+        "score_at_least_4_rate": 0.1875
+      },
+      "multi-session": {
+        "samples": 27,
+        "mean_score_1_to_5": 1.7407407407407407,
+        "score_at_least_4_rate": 0.037037037037037035
+      },
+      "single-session-assistant": {
+        "samples": 11,
+        "mean_score_1_to_5": 2.4545454545454546,
+        "score_at_least_4_rate": 0.2727272727272727
+      },
+      "single-session-preference": {
+        "samples": 6,
+        "mean_score_1_to_5": 1.8333333333333333,
+        "score_at_least_4_rate": 0.0
+      },
+      "single-session-user": {
+        "samples": 14,
+        "mean_score_1_to_5": 2.0714285714285716,
+        "score_at_least_4_rate": 0.21428571428571427
+      },
+      "temporal-reasoning": {
+        "samples": 26,
+        "mean_score_1_to_5": 2.0384615384615383,
+        "score_at_least_4_rate": 0.11538461538461539
+      }
+    }
+  },
+  "paired_eta_minus_eta0": {
+    "mean_score_delta": 0.16,
+    "bootstrap_95ci": [
+      -0.11,
+      0.43
+    ],
+    "wins": 23,
+    "ties": 64,
+    "losses": 13
+  }
+}

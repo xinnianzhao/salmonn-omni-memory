@@ -1,0 +1,30 @@
+# Local data, model weights and run outputs (never publish).
+/data/*
+!/data/README.md
+!/data/samples/
+/outputs/
+/logs/
+/artifacts/
+/checkpoints/
+/external/
+/.cache/
+
+# Local regression tests (kept in the working tree, not published).
+/tests/
+
+# Machine-specific paths and credentials.
+/configs/local.yaml
+.env
+.env.*
+
+# Python/build/editor outputs.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+/build/
+/dist/
+*.log
+.DS_Store

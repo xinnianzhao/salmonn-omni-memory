@@ -1,0 +1,5 @@
+extends: ../replay.yaml
+name: replay_eval
+data:
+  dataset_dir: data/gigaspeech_long/eval.query.repaired.json
+  timeline_manifest: data/gigaspeech_long/eval.timeline.jsonl

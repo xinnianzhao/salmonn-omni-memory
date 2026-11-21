@@ -1,0 +1,10 @@
+# ABLATION: retained Fixed setup; the only scientific change is the writer
+# residual x + tanh(gate) * transformed, without the final RMS/alpha matching.
+extends: ../fixed.yaml
+name: fixed_no_rms
+memory:
+  rms_residual_enabled: false
+training:
+  output_dir: fixed_no_rms
+  initial_memory_checkpoint: null
+  resume_from_checkpoint: null

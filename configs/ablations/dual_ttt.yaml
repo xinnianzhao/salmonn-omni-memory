@@ -1,0 +1,16 @@
+# ABLATION: dual-path TTT — independent audio/text fast-weight writers with
+# modality-specific memory pools, instead of the default single shared pool.
+# The global 256-update/512-commit clock, RAW/HANDOFF windows, loss and echo
+# policy are preserved from the Fixed setup.
+extends: ../fixed.yaml
+name: fixed_dual_ttt
+setup:
+  ttt_architecture: dual
+memory:
+  memory_tokens: 2048
+  text_memory_tokens: 1536
+  audio_memory_tokens: 512
+training:
+  output_dir: fixed_dual_ttt
+  initial_memory_checkpoint: null
+  resume_from_checkpoint: null

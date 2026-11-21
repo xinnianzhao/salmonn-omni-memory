@@ -1,0 +1,5 @@
+extends: base.yaml
+name: full
+memory: {}
+training:
+  output_dir: full

@@ -1,0 +1,16 @@
+# ABLATION: combined upstream-scale/token-wise-gate writer instead of the
+# legacy mean-MSE inner update. No timeline re-extraction is required.
+extends: ../fixed.yaml
+name: fixed_upstream_balanced
+memory:
+  inner_update_rule: upstream_balanced
+  modality_balanced_loss: true
+  audio_update_weight: 1.0
+  text_update_weight: 1.0
+  eta_base: 0.1
+  # Numerical safeguard: accumulate actual online updates without BF16 rounding.
+  fast_weight_fp32: true
+training:
+  output_dir: fixed_upstream_balanced
+  initial_memory_checkpoint: null
+  resume_from_checkpoint: null

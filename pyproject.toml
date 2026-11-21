@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salmonn-omni-memory"
+version = "0.1.0"
+description = "Test-time-training long-term memory for SALMONN-Omni streaming conversations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=5.4",
+  "torch>=2.2",
+]
+
+[project.optional-dependencies]
+train = [
+  "accelerate>=0.28",
+  "peft>=0.10",
+  "transformers>=4.49,<4.50",
+]
+test = ["pytest>=7.4", "safetensors", "numpy", "tokenizers"]
+judge = ["openai", "numpy"]
+
+[tool.setuptools.packages.find]
+include = ["salmonn_omni_ttt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

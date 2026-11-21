@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cc_episode-000001_s1-s5_qa0000",
+    "task": "conv_v2",
+    "text": [
+      {
+        "user": "Hey, I finally started the pottery class I mentioned last month.",
+        "user_path": "audio_root/conversation_chronicles/episode-000001/user_turn0000.wav",
+        "assistant": "That's wonderful! How was the first session? Did you get to use the wheel right away?",
+        "assistant_path": "audio_root/conversation_chronicles/episode-000001/assistant_turn0000.wav"
+      },
+      {
+        "user": "Not yet, we spent the whole time hand-building a small bowl.",
+        "user_path": "audio_root/conversation_chronicles/episode-000001/user_turn0001.wav",
+        "assistant": "Hand-building first makes sense — it teaches you how the clay behaves before the wheel speeds everything up.",
+        "assistant_path": "audio_root/conversation_chronicles/episode-000001/assistant_turn0001.wav"
+      },
+      {
+        "user": "What was the first project I made in my pottery class?",
+        "user_path": "audio_root/conversation_chronicles/episode-000001/user_turn0002.wav",
+        "assistant": "You hand-built a small bowl in your first session.",
+        "assistant_path": "audio_root/conversation_chronicles/episode-000001/assistant_turn0002.wav"
+      }
+    ],
+    "metadata": {
+      "dataset": "ConversationChronicles",
+      "source_episode": "episode-000001",
+      "sessions": ["first", "second", "third", "fourth", "fifth"],
+      "relationship": "Classmates",
+      "audio_sample_rate": 16000,
+      "tts_engine": "cosyvoice3_batch"
+    }
+  }
+]

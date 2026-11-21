@@ -1,0 +1,13 @@
+extends: base.yaml
+name: replay
+memory:
+  long_span_tokens: 0
+  long_span_weight: 0.0
+  history_replay_weight: 0.25
+  history_replay_tokens: 1024
+  history_replay_sample_tokens: 64
+  history_replay_mask_ratio: 0.25
+  history_replay_seed: 20260911
+  fast_weight_fp32: true
+training:
+  output_dir: replay
